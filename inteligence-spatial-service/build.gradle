@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.3.4'
+    id 'org.springframework.boot' version '3.3.3'
     id 'io.spring.dependency-management' version '1.1.6'
 }
 
@@ -10,6 +10,7 @@ sourceCompatibility = '21'
 
 repositories {
     mavenCentral()
+    maven { url "https://repo.osgeo.org/repository/release/" }
 }
 
 dependencies {
@@ -21,9 +22,9 @@ dependencies {
 
     //PostgreSQL + PostGIS (geoprocessamento)
     runtimeOnly 'org.postgresql:postgresql:42.7.3'
-    implementation 'org.hibernate.orm:hibernate-spatial:6.4.Final'
+    implementation 'org.hibernate.orm:hibernate-spatial'
     implementation 'org.locationtech.jts:jts-core:1.19.0'
-    implementation 'org.locationtech.jts:jts-io:1.19.0'
+    implementation 'org.locationtech.jts:jts-io-common:1.19.0'
 
     //Kafka consumer (consome denuncia.criada)
     implementation 'org.springframework.kafka:spring-kafka'
@@ -48,7 +49,7 @@ dependencies {
     //Observability
     implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation 'net.logstash.logback:logstash-logback-encoder:8.0' 
-    implementation 'io.telemetry:opentelemetry-exporter-trace-otlp'
+    implementation 'io.opentelemetry:opentelemetry-exporter-otlp'
 
     //Segurança JWT (valida tokens do API Gateway)
     implementation 'org.springframework.security:spring-security-crypto'
