@@ -7,6 +7,6 @@ rootProject.name = 'Aurora'
 include(
     'api-gateway',
     'canal-ingestion-service',
-    'intelligence-spatial-service',
-    'emergency-dispatcher-service'
+    'inteligence-spatial-service',
+    //'emergency-dispatcher-service'
 )
