@@ -12,8 +12,16 @@ import java.util.UUID;
 
 public interface DenunciaRepository extends JpaRepository<Denuncia, UUID> {
     
-    @Query(value = "SELECT * FROM denuncia d WHERE ST_DWithin(d.geom, :point\\:\\geometry, :radius)", nativeQuery = true)
-    List<Denuncia> findByProximidade(@Param("point") Point point,
-                                     @Param("radius") Double radius);
+    @Query(value = """
+        SELECT * FROM denuncia d 
+        WHERE ST_DWithin(
+            d.geom::geography, 
+            ST_SetSRID(ST_MakePoint(:longitude, :latitude), 4326)::geography,
+            :radiusEmMetros
+        )
+    """, nativeQuery = true)
+    List<Denuncia> findByProximidade(@Param("longitude") Double longitude,
+                                     @Param("latitude") Double latitude, 
+                                     @Param("radiusEmMetros") Double radiusEmMetros);
     List<Denuncia> findByBairro(String bairro);
 }
